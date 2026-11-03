@@ -84,3 +84,12 @@ def dedupe_csv(
             source.close()
 
 
+def _parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Remove duplicate rows from a CSV file.")
+    parser.add_argument("--input", required=True, metavar="INPUT.csv")
+    parser.add_argument("--output", required=True, metavar="OUTPUT.csv")
+    parser.add_argument("--keys", metavar="COLUMN[,COLUMN...]")
+    parser.add_argument("--encoding", default="utf-8", metavar="ENCODING")
+    return parser
+
+
