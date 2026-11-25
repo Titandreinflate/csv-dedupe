@@ -93,3 +93,23 @@ def _parser() -> argparse.ArgumentParser:
     return parser
 
 
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = _parser()
+    args = parser.parse_args(argv)
+    keys = None
+    if args.keys is not None:
+        keys = args.keys.split(",")
+        if any(not key for key in keys):
+            parser.error("--keys must be a comma-separated list of non-empty column names")
+
+    try:
+        kept = dedupe_csv(args.input, args.output, keys, args.encoding)
+    except (OSError, UnicodeError, csv.Error, ValueError) as exc:
+        parser.error(str(exc))
+
+    removed = _count_removed(args.input, args.output, args.encoding, kept)
+    message = f"kept {kept} row{'s' if kept != 1 else ''}; removed {removed} duplicate{'s' if removed != 1 else ''}"
+    print(message, file=sys.stderr if args.output == "-" else sys.stdout)
+    return 0
+
+
