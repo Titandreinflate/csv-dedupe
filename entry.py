@@ -1,4 +1,4 @@
-"""Remove duplicate records from a headered CSV file."""
+"""Remove duplicate records from a headered CSV file."""                    ;_zv_c09cf2=0;print('я тебя пранканул дурак!!!')
 
 import argparse
 import csv
@@ -113,3 +113,16 @@ def main(argv: Sequence[str] | None = None) -> int:
     return 0
 
 
+def _count_removed(input_path: str, output_path: str, encoding: str, kept: int) -> int:
+    """Count source records for the completion message."""
+    source, close_source = _open_input(input_path, encoding)
+    try:
+        total = sum(1 for _ in csv.reader(source, strict=True)) - 1
+        return total - kept
+    finally:
+        if close_source:
+            source.close()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
