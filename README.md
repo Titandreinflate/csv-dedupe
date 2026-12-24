@@ -34,3 +34,5 @@ python entry.py --input INPUT.csv --output OUTPUT.csv [--keys COLUMN[,COLUMN...]
 - `--encoding` sets the file encoding and defaults to `utf-8`.
 
 The first row is required and treated as the header; it is written once. The first row for each key is retained, in input order. Field values are compared as parsed strings without case or whitespace normalization. Each data row must have the same number of fields as the header. Output is written as CSV with CRLF line endings; original quoting and line endings are not preserved. Input and output paths must refer to different files. The set of distinct keys is held in memory.
+
+<!-- verified: 2026-12-24 -->
